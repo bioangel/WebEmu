@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="120" viewBox="0 0 560 120" role="img" aria-label="WebEmu">
+  <defs>
+    <linearGradient id="brand" x1="8" y1="20" x2="88" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#69E2FF"/>
+      <stop offset="0.55" stop-color="#2264E8"/>
+      <stop offset="1" stop-color="#FF4FA3"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="20" width="80" height="80" rx="20" fill="url(#brand)"/>
+  <text x="48" y="73" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="900" fill="#04101E">WE</text>
+  <text x="108" y="63" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="800" fill="#0F172A">WebEmu</text>
+  <text x="110" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="3.2" fill="#64748B">BROWSER MEGA DRIVE EMULATOR</text>
+</svg>
