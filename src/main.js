@@ -82,8 +82,8 @@ const state = {
   toastTimer: null
 };
 
-const EMPTY_TITLE = '插入 Mega Drive 卡带';
-const EMPTY_DESCRIPTION = '选择本机 ROM，模拟器会加载 Genesis Plus GX 核心；画面将呈现在 3D 街机舞台中。';
+const EMPTY_TITLE = '插入游戏卡带';
+const EMPTY_DESCRIPTION = '选择本机 ROM，WebEmu 会加载 Genesis Plus GX 核心；画面将呈现在 3D 街机舞台中。';
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -682,6 +682,7 @@ if (new URLSearchParams(window.location.search).get('demo') === '1') {
     loadDemoRom();
   }, { once: true });
 }
+
 
 
 

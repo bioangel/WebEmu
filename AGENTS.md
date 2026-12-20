@@ -2,7 +2,7 @@
 
 ## Project Structure & Module Organization
 
-This is a Vite + Three.js web player for Sega Mega Drive ROMs. Application code lives in `src/` (`main.js` handles UI/emulator lifecycle, `stage.js` renders the Three.js stage and CRT shader, `style.css` contains the interface styles). `public/vendor/emulatorjs/` stores the pinned EmulatorJS runtime, localization, compression helpers, and Genesis Plus GX WASM cores. The bundled open-source demo ROM and its license are in `public/roms/`. `index.html` is the Vite entry point; `dist/` is generated output and must not be edited.
+WebEmu is a Vite + Three.js web player for Sega Mega Drive ROMs. Application code lives in `src/` (`main.js` handles UI/emulator lifecycle, `stage.js` renders the Three.js stage and CRT shader, `style.css` contains the interface styles). `public/vendor/emulatorjs/` stores the pinned EmulatorJS runtime, localization, compression helpers, and Genesis Plus GX WASM cores. The bundled open-source demo ROM and its license are in `public/roms/`. `index.html` is the Vite entry point; `dist/` is generated output and must not be edited.
 
 ## Build, Test, and Development Commands
 
@@ -30,4 +30,5 @@ This project has no Git history, so no commit convention is established. Use con
 ## Configuration & Security
 
 All emulation assets are local under `public/vendor/emulatorjs/`; do not add CDN dependencies for cores or scripts. ROM files are processed in the browser and are never uploaded. Keep secrets and personal ROMs out of the repository, and preserve the EmulatorJS and Genesis Plus GX license files when updating vendored assets.
+
 
