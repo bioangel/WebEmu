@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+
+# User ROMs
+roms/
+!public/roms/
+!public/roms/ayther-homebrew-v0.1.0.bin
+!public/roms/AYTHER-LICENSE.txt
+*.md
+*.gen
+*.smd
+*.mds
+*.68k
+*.sms
+*.gg
+*.sg
+*.sgd
+!AGENTS.md
+!README.md

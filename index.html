@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b12" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23070b12%27/%3E%3Ctext x=%2732%27 y=%2742%27 text-anchor=%27middle%27 font-size=%2728%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27%234dd8ff%27%3EMD%3C/text%3E%3C/svg%3E" />
+    <title>Mega Drive Player</title>
+  </head>
+  <body>
+    <div id="app">
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">MD</span>
+          <div>
+            <strong>MEGA DRIVE</strong>
+            <small>MEGA DRIVE PLAYER</small>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="status" class="status" data-state="idle">等待 ROM</span>
+          <button id="btn-help" class="ghost-button" type="button">操作说明</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage-panel" aria-label="游戏画面">
+          <div class="stage-frame">
+            <canvas id="scene" aria-label="Mega Drive stage"></canvas>
+            <div id="emulator" class="emulator-host" aria-label="Mega Drive emulator"></div>
+            <button id="btn-exit-fullscreen" class="exit-fullscreen" type="button" hidden>退出全屏</button>
+            <div id="empty-state" class="empty-state">
+              <div class="empty-icon">16</div>
+              <h1 id="empty-title">插入 Mega Drive 卡带</h1>
+              <p id="empty-description">选择本机 ROM，模拟器会加载 Genesis Plus GX 核心；画面将呈现在 3D 街机舞台中。</p>
+              <label class="primary-button" for="rom-input">选择 ROM 文件</label>
+              <button id="btn-demo" class="secondary-button" type="button">加载演示 ROM</button>
+              <input id="rom-input" type="file" accept=".md,.gen,.bin,.smd,.mds,.68k,.sms,.gg,.sg,.sgd,.zip,.7z" hidden />
+              <div class="empty-meta">
+                <span>支持：.md / .gen / .bin / .smd</span>
+                <span>本机处理，不上传 ROM</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="control-panel">
+          <div class="panel-section">
+            <div class="section-kicker">ROM</div>
+            <h2>游戏卡带</h2>
+            <div class="file-picker">
+              <label class="secondary-button" for="rom-input">更换 ROM</label>
+              <span id="rom-name" class="file-name">未选择</span>
+            </div>
+            <button id="btn-start" class="primary-button wide" type="button" disabled>启动模拟器</button>
+            <button id="btn-demo-panel" class="secondary-button wide" type="button">加载演示 ROM</button>
+            <button id="btn-pause" class="secondary-button wide" type="button" disabled>暂停</button>
+            <button id="btn-reset" class="secondary-button wide" type="button" disabled>重置</button>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-kicker">DISPLAY</div>
+            <h2>舞台显示</h2>
+            <label class="toggle-row">
+              <span>CRT 扫描线</span>
+              <input id="toggle-crt" type="checkbox" />
+              <span class="toggle" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-row">
+              <span>自动旋转镜头</span>
+              <input id="toggle-orbit" type="checkbox" checked />
+              <span class="toggle" aria-hidden="true"></span>
+            </label>
+            <label class="range-row" for="crt-strength">
+              <span>CRT 强度</span>
+              <input id="crt-strength" type="range" min="0" max="1" step="0.05" value="0.45" />
+            </label>
+            <button id="btn-fullscreen" class="secondary-button wide" type="button">全屏游戏画面</button>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-kicker">CONTROLS</div>
+            <h2>默认键位</h2>
+            <div class="key-grid">
+              <div><kbd>W A S D</kbd><span>上 / 左 / 下 / 右</span></div>
+              <div><kbd>J / K / L</kbd><span>A / B / C</span></div>
+              <div><kbd>U / I / O</kbd><span>X / Y / Z</span></div>
+              <div><kbd>M / B</kbd><span>Mode / Start</span></div>
+            </div>
+            <p class="panel-note">点击游戏画面后可直接使用键盘，或在 EmulatorJS 菜单中重新映射按键。</p>
+          </div>
+
+          <div class="panel-section muted">
+            <div class="section-kicker">LOCAL SAVE</div>
+            <p class="panel-note">模拟器会把设置、即时存档和 SRAM 保存在浏览器 IndexedDB 中。请使用你自己合法拥有的 ROM。</p>
+          </div>
+        </aside>
+      </main>
+
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+      <footer class="footer">
+        <span>Genesis Plus GX core · EmulatorJS 4.2.3 · Three.js 0.187</span>
+        <span id="fps">WEBGL READY</span>
+      </footer>
+    </div>
+
+    <dialog id="help-dialog" class="help-dialog">
+      <button id="btn-close-help" class="dialog-close" type="button" aria-label="关闭">×</button>
+      <div class="section-kicker">HOW TO PLAY</div>
+      <h2>操作说明</h2>
+      <ol>
+        <li>点击「选择 ROM 文件」，选择本地 <code>.md</code>、<code>.gen</code>、<code>.bin</code> 或 <code>.smd</code> 文件；也可以先加载内置演示 ROM 验证环境。</li>
+        <li>点击「启动模拟器」，等待 Genesis Plus GX 核心加载完成。</li>
+        <li>点击游戏画面获取键盘焦点；默认键位为 <code>W / A / S / D</code>（方向）、<code>J / K / L</code>（A / B / C）、<code>U / I / O</code>（X / Y / Z）、<code>M</code>（Mode）和 <code>B</code>（Start）。</li>
+        <li>右键游戏画面可以打开 EmulatorJS 的菜单，调整音量、存档、全屏和按键。</li>
+      </ol>
+      <p class="panel-note">ROM 只在本机浏览器中处理，不会上传到服务器。请只运行你拥有合法使用权的 ROM。</p>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+
+
+
+
+
+
+

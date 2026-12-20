@@ -1,0 +1,18 @@
+{
+  "name": "sega-md-three-player",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A Three.js presentation layer for a browser-based Sega Mega Drive player powered by EmulatorJS and Genesis Plus GX.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.4"
+  }
+}
